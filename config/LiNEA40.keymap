@@ -33,6 +33,11 @@
     acceleration-exponent = <0>;
 };
 
+&mt {
+    tapping-term-ms = <220>;
+    flavor = "tap-preferred";
+};
+
 / {
     input_processors {
         zip_wheel_scaler: zip_wheel_scaler {
@@ -57,7 +62,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -68,7 +73,7 @@
 
         tab {
             bindings = <&kp TAB>;
-            key-positions = <1 2>;
+            key-positions = <1 0>;
             timeout-ms = <45>;
             require-prior-idle-ms = <100>;
             layers = <0>;
@@ -115,7 +120,7 @@
 
         esccombo {
             bindings = <&lt 6 ESC>;
-            key-positions = <1 0>;
+            key-positions = <0 2>;
             timeout-ms = <45>;
             require-prior-idle-ms = <100>;
             layers = <0>;
@@ -212,7 +217,7 @@
         };
 
         play_stop {
-            bindings = <&kp F8>;
+            bindings = <&kp C_PLAY_PAUSE>;
             key-positions = <15 16>;
             timeout-ms = <45>;
             require-prior-idle-ms = <100>;
@@ -284,7 +289,7 @@
         };
 
         previous {
-            bindings = <&kp K_PREVIOUS>;
+            bindings = <&kp C_PREVIOUS>;
             key-positions = <5 7 6>;
             timeout-ms = <45>;
             require-prior-idle-ms = <100>;
@@ -365,12 +370,12 @@
     keymap {
         compatible = "zmk,keymap";
 
-        default_layer {
+        BASE {
             bindings = <
-&kp Q                 &kp W         &kp E           &kp R    &kp T                                       &kp Y        &kp U  &kp I           &kp O          &kp P
-&kp A                 &kp S         &kp D           &kp F    &kp G                                       &kp H        &kp J  &kp K           &kp L          &lt 2 MINUS
-&kp Z                 &kp X         &kp C           &kp V    &kp B                                       &kp N        &kp M  &kp COMMA       &kp DOT        &lt 4 SLASH
-&mt LEFT_CONTROL TAB  &kp LEFT_ALT  &mt LCMD LANG2  &kp INS  &lt 2 SPACE  &lt 3 RCMD    &lt 3 BACKSPACE  &lt 2 ENTER         &mt RCMD LANG1  &kp RIGHT_ALT  &lt 5 TAB
+&kp Q                 &kp W           &kp E               &kp R               &kp T                                            &kp Y              &kp U                &kp I                    &kp O              &kp P
+&mt LEFT_CONTROL A    &kp S           &kp D               &lt 3 F             &kp G                                            &kp H              &lt 3 J              &kp K                    &kp L              &lt 4 MINUS
+&mt LEFT_SHIFT Z      &mt LEFT_ALT X  &mt LEFT_CONTROL C  &mt LEFT_COMMAND V  &mt LEFT_SHIFT B                                 &mt RIGHT_SHIFT N  &mt RIGHT_COMMAND M  &mt RIGHT_CONTROL COMMA  &mt RIGHT_ALT DOT  &mt RIGHT_SHIFT SLASH
+&mt LEFT_CONTROL TAB  &kp LEFT_ALT    &mt LCMD LANG2      &kp INS             &lt 5 SPACE       &lt 2 RCMD    &lt 2 BACKSPACE  &lt 5 ENTER                             &mt RCMD LANG1           &kp RIGHT_ALT      &lt 4 ESCAPE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
@@ -389,12 +394,12 @@
 
         //2
 
-        SYM {
+        NUM_SYM {
             bindings = <
-&kp EXCLAMATION       &kp AT                &kp HASH              &kp DOLLAR                  &kp PERCENT                             &kp CARET  &kp AMPERSAND  &kp ASTERISK       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp MINUS             &kp EQUAL             &kp LEFT_BRACKET      &kp RIGHT_BRACKET           &kp NON_US_BACKSLASH                    &kp GRAVE  &kp SEMICOLON  &kp SQT            &kp LEFT_BRACKET      &kp RIGHT_BRACKET
-&kp UNDERSCORE        &kp PLUS              &kp LEFT_BRACE        &mt LEFT_SHIFT RIGHT_BRACE  &kp PIPE                                &kp TILDE  &kp COLON      &kp DOUBLE_QUOTES  &kp LEFT_BRACE        &kp RIGHT_BRACE
-&kp LG(LS(NUMBER_3))  &kp LG(LS(NUMBER_4))  &kp LG(LS(NUMBER_5))  &trans                      &trans                &trans    &trans  &trans                    &trans             &kp COLON             &kp DOUBLE_QUOTES
+&kp NUMBER_1      &kp NUMBER_2  &kp NUMBER_3      &kp NUMBER_4      &kp NUMBER_5                       &kp NUMBER_6          &kp NUMBER_7       &kp NUMBER_8      &kp NUMBER_9       &kp NUMBER_0
+&kp LEFT_CONTROL  &kp GRAVE     &trans            &trans            &trans                             &kp NON_US_BACKSLASH  &kp MINUS          &kp EQUAL         &kp SEMICOLON      &kp SQT
+&kp LEFT_SHIFT    &kp LEFT_ALT  &kp LEFT_CONTROL  &kp LEFT_COMMAND  &kp LEFT_SHIFT                     &kp RIGHT_SHIFT       &kp RIGHT_COMMAND  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH
+&trans            &trans        &trans            &trans            &lt 4 BACKSPACE  &trans    &trans  &lt 3 ENTER                              &trans            &trans             &trans
             >;
 
             sensor-bindings = <&re_kp C_VOLUME_DOWN C_VOLUME_UP>;
@@ -402,23 +407,23 @@
 
         //3
 
-        Num {
+        NUMPAD {
             bindings = <
-&kp KP_N1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_NUMBER_4  &kp KP_NUMBER_5                       &kp KP_NUMBER_6  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_NUMBER_0
-&kp F1     &kp F2           &kp F3           &kp F4           &kp F5                                &kp KP_ASTERISK  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_PLUS
-&kp F6     &kp F7           &kp F8           &kp F9           &kp F10                               &kp KP_SLASH     &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_MINUS
-&kp F11    &kp F12          &to 5            &trans           &trans           &trans    &kp ENTER  &kp KP_NUMBER_0                   &kp KP_COMMA     &kp KP_DOT       &kp KP_EQUAL
+&kp KP_N1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_NUMBER_4  &kp KP_NUMBER_5                                  &kp KP_NUMBER_6  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_NUMBER_0
+&kp F1     &kp F2           &kp F3           &kp F4           &kp F5                                           &kp KP_ASTERISK  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_PLUS
+&kp F6     &kp F7           &kp F8           &kp F9           &kp F10                                          &kp KP_SLASH     &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_MINUS
+&kp F11    &kp F12          &kp KP_COMMA     &trans           &kp BACKSPACE    &kp RIGHT_COMMAND    &kp ENTER  &kp KP_NUMBER_0                   &kp KP_NUMBER_0  &kp KP_DOT       &kp KP_EQUAL
             >;
         };
 
         //4
 
-        Nav {
+        NAV {
             bindings = <
-&kp ESC         &kp LC(LS(TAB))         &kp UP_ARROW    &kp LC(TAB)              &trans                     &kp LC(LEFT_ARROW)  &kp UP_ARROW    &kp LC(RIGHT_ARROW)  &kp LC(RIGHT_ARROW)  &kp LC(LA(DELETE))
-&kp HOME        &kp LEFT_ARROW          &kp DOWN_ARROW  &kp RIGHT_ARROW          &kp END                    &kp LEFT_ARROW      &kp DOWN_ARROW  &kp UP_ARROW         &kp RIGHT_ARROW      &kp LC(LS(ESCAPE))
-&kp LEFT_SHIFT  &kp LG(LS(LEFT_ARROW))  &trans          &kp LS(LG(RIGHT_ARROW))  &trans                     &kp HOME            &kp PAGE_DOWN   &kp PAGE_UP          &kp END              &kp LC(LA(INS))
-&trans          &trans                  &trans          &trans                   &trans   &trans    &trans  &trans                              &trans               &trans               &trans
+&kp LC(LEFT_ARROW)  &kp LA(LEFT_ARROW)  &kp UP_ARROW      &kp LA(RIGHT_ARROW)  &kp LC(RIGHT_ARROW)                                      &kp PAGE_UP     &kp LG(LEFT_BRACKET)  &kp UP_ARROW     &kp LG(RIGHT_BRACKET)  &kp PAGE_DOWN
+&kp HOME            &kp LEFT_ARROW      &kp DOWN_ARROW    &kp RIGHT_ARROW      &kp END                                                  &kp HOME        &kp LEFT_ARROW        &kp DOWN_ARROW   &kp RIGHT_ARROW        &kp END
+&kp LEFT_SHIFT      &kp LEFT_ALT        &kp LEFT_CONTROL  &kp LEFT_COMMAND     &kp DEL                                                  &msc SCRL_LEFT  &msc SCRL_DOWN        &msc SCRL_UP     &msc SCRL_RIGHT        &kp DEL
+&kp LEFT_CONTROL    &kp LEFT_ALT        &kp LEFT_COMMAND  &trans               &kp LSHIFT           &kp RIGHT_COMMAND    &kp BACKSPACE  &kp ENTER                             &kp RIGHT_SHIFT  &kp RIGHT_ALT          &kp ESCAPE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
@@ -426,12 +431,12 @@
 
         //5
 
-        Num_normal {
+        SHIFT_SYM {
             bindings = <
-&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                    &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0
-&kp F1        &kp F2        &kp F3        &kp F4        &kp F5                          &kp ASTERISK  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kt PLUS
-&kp F6        &kp F7        &kp F8        &kp F9        &kp F10                         &kp SLASH     &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp MINUS
-&kp F11       &kp F12       &to 3         &trans        &trans        &trans    &trans  &kp NUMBER_0                &kp COMMA     &kp PERIOD    &kp EQUAL
+&kp EXCLAMATION       &kp AT_SIGN           &kp POUND             &kp DOLLAR        &kp PERCENT                       &kp CARET        &kp AMPERSAND      &kp ASTERISK    &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+&kp LEFT_CONTROL      &kp TILDE             &kp HOME              &kp END           &kp DEL                           &kp PIPE         &kp UNDERSCORE     &kp PLUS        &kp COLON             &kp DOUBLE_QUOTES
+&kp LEFT_SHIFT        &kp LEFT_ALT          &kp LEFT_CONTROL      &kp LEFT_COMMAND  &kp LEFT_SHIFT                    &kp RIGHT_SHIFT  &kp RIGHT_COMMAND  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp QUESTION
+&kp LS(LG(NUMBER_3))  &kp LS(LG(NUMBER_4))  &kp LS(LG(NUMBER_5))  &trans            &trans          &trans    &trans  &trans                              &trans          &trans                &trans
             >;
 
             sensor-bindings = <&inc_dec_kp DOWN_ARROW UP_ARROW>;
