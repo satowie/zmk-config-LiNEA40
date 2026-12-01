@@ -27,9 +27,9 @@
 //mouse scroll
 
 &msc {
-    delay-ms = <3>;
-    trigger-period-ms = <3>;
-    time-to-max-speed-ms = <100>;
+    delay-ms = <0>;
+    trigger-period-ms = <10>;
+    time-to-max-speed-ms = <300>;
     acceleration-exponent = <0>;
 };
 
@@ -62,7 +62,7 @@
         layers = <SCROLL>;
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,
+            //スクロール方向を逆転,,,,,,,,,,,,,,,,,,,,,,,,,,
             <&zip_xy_to_scroll_mapper>;
     };
 };
@@ -420,10 +420,10 @@
 
         NAV {
             bindings = <
-&kp LC(LEFT_ARROW)  &kp LA(LEFT_ARROW)  &kp UP_ARROW      &kp LA(RIGHT_ARROW)  &kp LC(RIGHT_ARROW)                                      &kp PAGE_UP     &kp LG(LEFT_BRACKET)  &kp UP_ARROW     &kp LG(RIGHT_BRACKET)  &kp PAGE_DOWN
-&kp HOME            &kp LEFT_ARROW      &kp DOWN_ARROW    &kp RIGHT_ARROW      &kp END                                                  &kp HOME        &kp LEFT_ARROW        &kp DOWN_ARROW   &kp RIGHT_ARROW        &kp END
-&kp LEFT_SHIFT      &kp LEFT_ALT        &kp LEFT_CONTROL  &kp LEFT_COMMAND     &kp DEL                                                  &msc SCRL_LEFT  &msc SCRL_DOWN        &msc SCRL_UP     &msc SCRL_RIGHT        &kp DEL
-&kp LEFT_CONTROL    &kp LEFT_ALT        &kp LEFT_COMMAND  &trans               &kp LSHIFT           &kp RIGHT_COMMAND    &kp BACKSPACE  &kp ENTER                             &kp RIGHT_SHIFT  &kp RIGHT_ALT          &kp ESCAPE
+&kp LC(LEFT_ARROW)  &kp LA(LEFT_ARROW)  &kp UP_ARROW      &kp LA(RIGHT_ARROW)  &kp LC(RIGHT_ARROW)                                      &kp PAGE_UP      &kp LG(LEFT_BRACKET)  &kp UP_ARROW     &kp LG(RIGHT_BRACKET)  &kp PAGE_DOWN
+&kp HOME            &kp LEFT_ARROW      &kp DOWN_ARROW    &kp RIGHT_ARROW      &kp END                                                  &kp HOME         &kp LEFT_ARROW        &kp DOWN_ARROW   &kp RIGHT_ARROW        &kp END
+&kp LEFT_SHIFT      &kp LEFT_ALT        &kp LEFT_CONTROL  &kp LEFT_COMMAND     &kp DEL                                                  &msc SCRL_RIGHT  &msc SCRL_UP          &msc SCRL_DOWN   &msc SCRL_LEFT         &kp DEL
+&kp LEFT_CONTROL    &kp LEFT_ALT        &kp LEFT_COMMAND  &trans               &kp LSHIFT           &kp RIGHT_COMMAND    &kp BACKSPACE  &kp ENTER                              &kp RIGHT_SHIFT  &kp RIGHT_ALT          &kp ESCAPE
             >;
 
             sensor-bindings = <&mouse_scrl SCRL_DOWN SCRL_UP>;
